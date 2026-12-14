@@ -10,6 +10,12 @@ $$
 
 [Mathematical proof · 41 pages](exchange_and_dilution.pdf) · [Physics companion · 18 pages](physics_of_dilution.pdf) · [Lean theorem](lean/OrdinaryLieb/Dominance.lean) · [Equality cases](supplement/LiebFurther/AllEquality.lean)
 
+## How physics guided the proof
+
+We began with a question about photons. Which interference terms survive when an environment can distinguish some of the particles? A large photon count alone does not cause decoherence. For a unit Gram matrix $A$, giving the particles labels with common pairwise overlap $u\in[0,1]$ changes the matrix to $I+u(A-I)$. A permutation moving $k$ labels then contributes a factor of $u^k$.
+
+This observation led to two estimates on the same matrix. Bosonic symmetrization expresses the permanent as a squared norm, and Gaussian dilution gives a lower bound for it. On the character side, the same factors arise from restriction and randomized Plancherel growth. Tracking the exchanges of one label bounds the fluctuations that enter the immanant estimate. The [physics companion](physics_of_dilution.pdf) explains the connection.
+
 ## What v0.1.0 verifies
 
 Lean proves the inequality end to end for every finite label set, including the empty set, and every rank. The theorem `OrdinaryLieb.lieb_irreducible` writes out both sums. The complex order means the difference is real and nonnegative. The supplement proves equality precisely for a trivial representation, a diagonal matrix, or a zero diagonal entry. The scope is ordinary immanants of the full symmetric group. Arbitrary subgroup characters are outside this result.
@@ -42,6 +48,7 @@ For optional kernel replay and a separate Nanoda check of the listed targets and
 ## Internal milestones
 
 - **December 11, 2026, 16:19:36 PST** (December 12, 00:19:36 UTC). The internal run reported that all remaining checks for orders 311–5,380 passed. The December 11 draft *An all-order argument for ordinary permanental dominance* gave a candidate all-order argument conditional on earlier reductions and estimates.
+- **December 12, 00:24:26 UTC** (December 11, 16:24:26 PST). The original 14-page draft carries a C2PA credential signed by OpenAI Media Service. Its signed creation assertion reads `2026-12-12T00:24:25.988187Z`. The document hash matched the signed claim. Its signing credential verified against the [C2PA trust lists](https://github.com/c2pa-org/conformance-public/tree/4932607d0fb7355f33ed8521abaeb50d9a3b66e1/trust-list). The timestamp token validated cryptographically, but the validator could not establish trust in its timestamp authority (`timeStamp.untrusted`). This evidence concerns the candidate draft. The Lean audits came later.
 - **December 12, 2026, 14:14:31 UTC**. The earliest successful all-order Codex audit result we located includes `OrdinaryLieb.ordinaryDominance` and `OrdinaryLieb.lieb`. The explicit irreducible formulation was added afterward.
 - **December 12, 2026, 14:20:32 UTC**. The clean build and audit finished with `OrdinaryLieb.lieb_irreducible` and the three axioms above. Codex recorded the result at 14:20:44 UTC. These times come from local run records. The release audit reproduced the same core audit output.
 
