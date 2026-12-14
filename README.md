@@ -1,5 +1,7 @@
 # Lieb’s permanental dominance conjecture for ordinary immanants
 
+[![Lean verification](https://github.com/Saigyukari/ordinary-lieb-dominance/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/Saigyukari/ordinary-lieb-dominance/actions/workflows/lean.yml)
+
 For every $n\ge 1$, every complex Hermitian positive semidefinite $n\times n$ matrix $A$, and every irreducible complex character $\chi$ of the full symmetric group $S_n$,
 
 $$
@@ -29,6 +31,8 @@ The [core audit](lean/Audit.lean) checks the statement directly and reports
 The project-wide audits passed for 6,179 core and 402 supplemental theorem declarations, including generated ones. The Lean proof uses no external finite certificates. Its formal statements are the verified results. The shorter manuscript derivations and physical interpretations remain subject to review.
 
 ## Reproduce the proof
+
+[GitHub Actions](https://github.com/Saigyukari/ordinary-lieb-dominance/actions/workflows/lean.yml) builds both Lean projects and runs their axiom audits. Each run reports whether the two Lean directories match `v0.1.0`. To repeat the check on GitHub with write access, select **Run workflow** on **main**.
 
 Install Git and [Elan](https://github.com/leanprover/elan). The first run needs network access. The [toolchain](lean/lean-toolchain) pins Lean 4.37.0-rc2. The [core](lean/lake-manifest.json) and [supplement](supplement/lake-manifest.json) manifests pin the dependencies, including Mathlib and TauCeti.
 

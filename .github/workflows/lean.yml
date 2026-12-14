@@ -1,0 +1,107 @@
+name: Lean verification
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Build and audit both Lean projects
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    defaults:
+      run:
+        shell: bash
+    env:
+      LEAN_NUM_THREADS: '4'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Identify the proof sources
+        run: |
+          release=8dd3cab914ef900a43c5a4c3ccfb039dfaf1216d
+          git rev-parse --verify "$release^{commit}"
+          {
+            echo "Checked out $(git rev-parse HEAD)"
+            echo
+            if git diff --quiet "$release" HEAD -- lean supplement; then
+              echo "Both Lean directories match [v0.1.0](https://github.com/Saigyukari/ordinary-lieb-dominance/tree/$release) exactly."
+            else
+              echo "The Lean sources differ from v0.1.0. This check applies to the checkout above."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Install Elan 4.5.0
+        run: |
+          # Make room for compiled dependencies on smaller hosted runners.
+          if (( $(df -k --output=avail . | tail -1) < 22 * 1024 * 1024 )); then
+            sudo rm -rf /usr/local/lib/android/sdk
+          fi
+          df -h .
+          curl -fsSL --retry 4 -o "$RUNNER_TEMP/elan.tar.gz" \
+            https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz
+          echo "797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  $RUNNER_TEMP/elan.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch pinned dependencies and Mathlib cache
+        working-directory: lean
+        run: |
+          # Avoid fetching the full histories of the two largest dependencies.
+          for name in mathlib TauCeti; do
+            package=$(jq -ce --arg name "$name" '.packages[] | select(.name == $name)' lake-manifest.json)
+            url=$(jq -er .url <<< "$package")
+            rev=$(jq -er .rev <<< "$package")
+            [[ "$url" == https://github.com/* && "$rev" =~ ^[0-9a-f]{40}$ ]]
+            dir=".lake/packages/$name"
+            git init -q "$dir"
+            git -C "$dir" remote add origin "$url"
+            git -C "$dir" fetch --no-tags --depth=1 origin "$rev"
+            git -C "$dir" checkout --detach "$rev"
+          done
+          lean --version
+          lake exe cache get
+          df -h .
+
+      - name: Build ordinary dominance
+        working-directory: lean
+        run: lake build
+
+      - name: Audit ordinary dominance
+        working-directory: lean
+        run: |
+          lake env lean Audit.lean | tee "$RUNNER_TEMP/core.txt"
+          grep -Fx "'OrdinaryLieb.lieb_irreducible' depends on axioms: [propext, Classical.choice, Quot.sound]" "$RUNNER_TEMP/core.txt"
+
+      - name: Build the supplement
+        working-directory: supplement
+        run: lake build
+
+      - name: Audit the supplement
+        working-directory: supplement
+        run: |
+          lake env lean Audit.lean | tee "$RUNNER_TEMP/supplement.txt"
+          grep -Fx "'OrdinaryLieb.lieb_equality_iff' depends on axioms: [propext, Classical.choice, Quot.sound]" "$RUNNER_TEMP/supplement.txt"
+
+      - name: Check for changes and report Lean results
+        run: |
+          git diff --exit-code HEAD -- lean supplement
+          {
+            echo
+            echo '### Lean axiom audits'
+            echo '~~~text'
+            for log in "$RUNNER_TEMP/core.txt" "$RUNNER_TEMP/supplement.txt"; do
+              grep -E "^'OrdinaryLieb.lieb_(irreducible|equality_iff)' depends on axioms:|^Checked [0-9]+ project modules|^Axiom audit passed" "$log"
+            done
+            echo '~~~'
+          } >> "$GITHUB_STEP_SUMMARY"
