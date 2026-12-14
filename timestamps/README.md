@@ -1,6 +1,6 @@
 # Timestamps for the ordinary Lieb drafts
 
-The RFC 3161 token for the 14-page candidate proof *An all-order argument for ordinary permanental dominance* records **December 11, 2026 at 16:24:26.383344 PST**. The same instant was December 12 at 00:24:26.383344 UTC and 08:24:26.383344 in Shanghai. OpenAI Media Service signed the C2PA creation assertion `2026-12-12T00:24:25.988187Z`.
+The RFC 3161 token for the [original 14-page candidate proof](../milestones/lieb_completion_draft.pdf) records **December 11, 2026 at 16:24:26.383344 PST**. The same instant was December 12 at 00:24:26.383344 UTC and 08:24:26.383344 in Shanghai. OpenAI Media Service signed the C2PA creation assertion `2026-12-12T00:24:25.988187Z`.
 
 The draft reports a computer-assisted argument conditional on earlier lemmas. The reported completion of the numerical checks at 16:19:36 PST and the later Lean audits are separate events. The timestamp covers the draft’s signature. It cannot establish when those computations finished or when the Lean proof was complete.
 
@@ -26,7 +26,7 @@ Each `.tst.der` file contains an RFC 3161 token. Its matching `.cbor` file conta
 
 We also checked the nine original PDFs locally. The document hashes matched their C2PA claims, and the signing credential for OpenAI Media Service verified against the [pinned C2PA trust lists](https://github.com/c2pa-org/conformance-public/tree/4932607d0fb7355f33ed8521abaeb50d9a3b66e1/trust-list). Each result included both `timeStamp.validated` and `timeStamp.untrusted`. The timestamp matched the signed claim, but the separate timestamp authority lacked a trusted chain under those lists. See the [C2PA validation codes](https://spec.c2pa.org/specifications/specifications/2.1/specs/C2PA_Specification.html).
 
-The detached records omit PDF text and pages. Checking a file hash, the creation assertion and the relationship between a token and its document requires the original signed PDF. The two published manuscripts and Lean sources have separate histories.
+The detached records omit PDF text and pages. Checking a file hash, the creation assertion and the relationship between a token and its document requires the original signed PDF. The [two proof milestones](../milestones/) distinguish the signed December 11 draft from the later manuscripts and Lean proof.
 
 ## Inspect the completion token
 
@@ -47,13 +47,15 @@ python3 -m venv "$work/env"
 "$work/env/bin/python" timestamps/verify.py
 ```
 
-## Check an original signed PDF
+## Verify the signed December 11 draft
 
-If you have an original, set `pdf` to its path. Run in the same shell as above. The commands fetch the two public trust lists at a fixed revision. The script checks their SHA-256 digests and reads the PDF locally with remote manifest and OCSP fetching disabled.
+From the repository root on `main`, run the following commands to check the original signed completion draft. They fetch the two public trust lists at a fixed revision. The script checks their SHA-256 digests and reads the PDF locally with remote manifest and OCSP fetching disabled.
 
 ```sh
-pdf=/path/to/lieb_completion_draft.pdf
-"$work/env/bin/python" -m pip install c2pa-python==0.39.1 cbor2==6.3.0 pypdf==6.11.0
+pdf=milestones/lieb_completion_draft.pdf
+work=$(mktemp -d)
+python3 -m venv "$work/env"
+"$work/env/bin/python" -m pip install asn1crypto==1.5.1 c2pa-python==0.39.1 cbor2==6.3.0 pypdf==6.11.0
 base=https://raw.githubusercontent.com/c2pa-org/conformance-public/4932607d0fb7355f33ed8521abaeb50d9a3b66e1/trust-list
 for f in C2PA-TRUST-LIST.pem C2PA-TSA-TRUST-LIST.pem; do
   curl -fsSL "$base/$f" -o "$work/$f"

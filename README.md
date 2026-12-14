@@ -12,6 +12,15 @@ $$
 
 [Mathematical proof · 41 pages](exchange_and_dilution.pdf) · [Physics companion · 18 pages](physics_of_dilution.pdf) · [Lean theorem](lean/OrdinaryLieb/Dominance.lean) · [Equality cases](supplement/LiebFurther/AllEquality.lean)
 
+## Two proof milestones
+
+| Pacific date | Result | Files |
+|---|---|---|
+| December 11, 2026 | Candidate all-order argument, conditional on earlier estimates and finite checks | [Original signed draft · 14 pages](milestones/lieb_completion_draft.pdf) · [Verify the PDF](timestamps/README.md#verify-the-signed-december-11-draft) |
+| December 12, 2026 | Lean proves ordinary permanental dominance for every order without external certificates | [Final theorem](lean/OrdinaryLieb/Dominance.lean#L66) · [Complete Lean sources in the release ZIP](https://github.com/Saigyukari/ordinary-lieb-dominance/archive/refs/tags/v0.1.0.zip) |
+
+[How the proof changed and how to check both milestones](milestones/)
+
 ## How physics guided the proof
 
 We began with a question about photons. Which interference terms survive when an environment can distinguish some of the particles? A large photon count alone does not cause decoherence. For a unit Gram matrix $A$, giving the particles labels with common pairwise overlap $u\in[0,1]$ changes the matrix to $I+u(A-I)$. A permutation moving $k$ labels then contributes a factor of $u^k$.
@@ -53,7 +62,7 @@ For optional kernel replay and a separate Nanoda check of the listed targets and
 
 [Inspect the nine timestamp records](timestamps/) · [Download the timestamp table](timestamps/timestamps.csv) · [View the first successful GitHub Lean check](https://github.com/Saigyukari/ordinary-lieb-dominance/actions/runs/49318346960)
 
-- **December 11, 2026, 16:19:36 PST** (December 12, 00:19:36 UTC). The internal run reported that all remaining checks for orders 311–5,380 passed. The December 11 draft *An all-order argument for ordinary permanental dominance* gave a candidate all-order argument conditional on earlier reductions and estimates.
+- **December 11, 2026, 16:19:36 PST** (December 12, 00:19:36 UTC). The internal run reported that all remaining checks for orders 311–5,380 passed. The December 11 draft [*An all-order argument for ordinary permanental dominance*](milestones/lieb_completion_draft.pdf) gave a candidate all-order argument conditional on earlier reductions and estimates.
 - **December 12, 00:24:26 UTC** (December 11, 16:24:26 PST). The [timestamp token](timestamps/records/lieb_completion_draft.tst.der) for the 14-page candidate draft records `2026-12-12T00:24:26.383344Z`. OpenAI Media Service signed the draft’s C2PA claim. Its signed creation assertion reads `2026-12-12T00:24:25.988187Z`. The document hash matched the signed claim. Its signing credential verified against the [C2PA trust lists](https://github.com/c2pa-org/conformance-public/tree/4932607d0fb7355f33ed8521abaeb50d9a3b66e1/trust-list). The timestamp token validated cryptographically, but the validator could not establish trust in its timestamp authority (`timeStamp.untrusted`). This evidence concerns the candidate draft. The Lean audits came later.
 - **December 12, 2026, 14:14:31 UTC**. The earliest successful all-order Codex audit result we located includes `OrdinaryLieb.ordinaryDominance` and `OrdinaryLieb.lieb`. The explicit irreducible formulation was added afterward.
 - **December 12, 2026, 14:20:32 UTC**. The clean build and audit finished with `OrdinaryLieb.lieb_irreducible` and the three axioms above. Codex recorded the result at 14:20:44 UTC. These times come from local run records. The release audit reproduced the same core audit output.
