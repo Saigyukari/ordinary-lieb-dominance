@@ -1,0 +1,11 @@
+name = "ordinary_lieb"
+version = "0.1.0"
+defaultTargets = ["OrdinaryLieb"]
+
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti"
+rev = "c7c4564a2d2b8569c6b0b754ab2de02515355909"
+
+[[lean_lib]]
+name = "OrdinaryLieb"

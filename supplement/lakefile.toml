@@ -1,0 +1,11 @@
+name = "lieb_further"
+version = "0.1.0"
+defaultTargets = ["LiebFurther"]
+packagesDir = "../lean/.lake/packages"
+
+[[require]]
+name = "ordinary_lieb"
+path = "../lean"
+
+[[lean_lib]]
+name = "LiebFurther"

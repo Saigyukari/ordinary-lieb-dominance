@@ -1,0 +1,22 @@
+{
+  "use_stdin": true,
+  "num_threads": 6,
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "unpermitted_axiom_hard_error": true,
+  "nat_extension": true,
+  "string_extension": true,
+  "stack_size_bytes": 134217728,
+  "pp_declars": [
+    "OrdinaryLieb.lieb_irreducible",
+    "OrdinaryLieb.lieb_equality_iff",
+    "OrdinaryLieb.Noise.spectral_lower",
+    "ScaleFlow.Observation.bernoulli_defect",
+    "ScaleFlow.Observation.bernoulli_mixed"
+  ],
+  "pp_to_stdout": true,
+  "print_success_message": true
+}

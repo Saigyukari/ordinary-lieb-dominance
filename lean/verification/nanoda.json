@@ -1,0 +1,21 @@
+{
+  "use_stdin": true,
+  "num_threads": 6,
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "unpermitted_axiom_hard_error": true,
+  "nat_extension": true,
+  "string_extension": true,
+  "stack_size_bytes": 134217728,
+  "pp_declars": [
+    "OrdinaryLieb.lieb_irreducible",
+    "OrdinaryLieb.lieb",
+    "OrdinaryLieb.ordinaryDominance",
+    "OrdinaryLieb.Young.q_dilution"
+  ],
+  "pp_to_stdout": true,
+  "print_success_message": true
+}

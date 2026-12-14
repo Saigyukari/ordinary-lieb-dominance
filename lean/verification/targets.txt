@@ -1,0 +1,13 @@
+OrdinaryLieb.lieb_irreducible
+OrdinaryLieb.lieb
+OrdinaryLieb.lieb_character
+OrdinaryLieb.ordinaryDominance
+OrdinaryLieb.specht_dominance
+OrdinaryLieb.Young.q_grow
+OrdinaryLieb.Young.q_shrink
+OrdinaryLieb.Young.q_semigroup
+OrdinaryLieb.Young.q_dilution
+OrdinaryLieb.Young.q_return
+OrdinaryLieb.Young.q_return_paths
+OrdinaryLieb.Growth.singular_value
+OrdinaryLieb.purity_sqrt
