@@ -23,7 +23,32 @@ echo '1e33c62f7126757b18821fed079e044c7e1b05277e84b3d26183eeefc3506883  mileston
 
 The continuation replaced the finite calculation with two arguments covering all orders. A [uniform estimate](../lean/OrdinaryLieb/WindowDominance.lean) controls diagrams in a specified range of heights and widths. [Outside that range](../lean/OrdinaryLieb/AllWidths.lean), a tensor estimate rules out a counterexample of least height. The [mathematical manuscript](../exchange_and_dilution.pdf) develops the argument, and the [physics companion](../physics_of_dilution.pdf) explains how exchange and dilution led to it.
 
-The earliest successful all-order audit we located in local records was at **06:14:31 PST on December 12** (14:14:31 UTC). It included `OrdinaryLieb.ordinaryDominance` and `OrdinaryLieb.lieb`. We then added the explicit irreducible formulation with both permutation sums. The clean build and audit containing `OrdinaryLieb.lieb_irreducible` finished at **06:20:32 PST** (14:20:32 UTC). These times come from local records. The PDF credential does not date the Lean work.
+### Codex edit history for December 12
+
+We used Codex to write and check the Lean formalization. The following times come from local records. The PDF credential covers only the earlier manuscript.
+
+| December 12, 2026 (UTC) | Recorded event |
+|---|---|
+| 06:33:35.594 | Codex wrote an early version of [`Character.lean`](../lean/OrdinaryLieb/Character.lean). |
+| 14:13:49.943 | Codex wrote the initial `Dominance.lean` module. It corrected a syntax error at 14:13:53.873. |
+| 14:14:31.520 | The earliest successful all-order audit we located included `OrdinaryLieb.ordinaryDominance` and `OrdinaryLieb.lieb` (06:14:31 PST). |
+| 14:15:57.824 | Codex added the explicit irreducible theorem with both permutation sums. |
+| 14:16:01.970 | The final edit to [`Dominance.lean`](../lean/OrdinaryLieb/Dominance.lean#L66) produced the released file. |
+| 14:16:18.239 | Codex added the explicit statement check to [`Audit.lean`](../lean/Audit.lean#L7-L12) and started a clean build. |
+| 14:20:32 | The clean build and axiom audit of `OrdinaryLieb.lieb_irreducible` finished (06:20:32 PST). |
+
+We reconstructed the core project from a local 14:15:06 snapshot and the recorded edits. All 382 Lean files matched `v0.1.0` byte for byte, with 371 unchanged and 11 edited. The toolchain and dependency files also matched. The local Codex record at 15:37:49.256 UTC contains the SHA-256 hash of the complete archive. Its 410 Lean files matched the release, including all 28 supplemental files.
+
+These comparisons establish file identity. The local records lack an independent timestamp and cannot establish originality or exclusive authorship. Readers can check the two source hashes from the root of [`v0.1.0`](https://github.com/Saigyukari/ordinary-lieb-dominance/tree/v0.1.0) with
+
+```sh
+sha256sum -c - <<'SHA256'
+721f2c5d9e34005ca9b71d867476680ec4a0f908c5b00953a9301ec4f2bf5682  lean/OrdinaryLieb/Dominance.lean
+ccd895aef8629a71d88dc97ba6e6c8c1c45ed1d762690e760f220ec2b1985d2b  lean/Audit.lean
+SHA256
+```
+
+### Reproduce the final audit
 
 The [formal statement](../lean/Audit.lean#L7-L12) covers every finite label set, every complex Hermitian positive semidefinite matrix and every irreducible complex representation of its full permutation group. Lean checks it without the December 11 calculation or any external certificate hypothesis. The audit reports
 
